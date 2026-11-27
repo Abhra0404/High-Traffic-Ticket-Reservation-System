@@ -57,8 +57,15 @@ export async function getEventSeats(eventId) {
           seatId: eventSeats.seatId,
           price: eventSeats.price,
           status: eventSeats.status,
+          section: seats.section,
+          row: seats.row,
+          seatNumber: seats.seatNumber,
         })
         .from(eventSeats)
+        .innerJoin(
+          seats,
+          eq(eventSeats.seatId, seats.id)
+        )
         .where(
           eq(eventSeats.eventId, eventId)
         );
